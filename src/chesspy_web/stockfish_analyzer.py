@@ -568,6 +568,120 @@ def compute_caps2_accuracy(
     return round(max(0.0, min(100.0, final_accuracy)), 1)
 
 
+def build_match_coach_report(
+    per_ply: list[dict[str, Any]],
+    summary: dict[str, dict[str, int]],
+    accuracy: dict[str, float],
+    san_moves: list[str],
+) -> dict[str, Any]:
+    opening_name: str | None = None
+    for prefix_len in range(min(len(san_moves), 8), 0, -1):
+        candidate = OPENING_BOOK_LINES.get(tuple(san_moves[:prefix_len]))
+        if candidate:
+            opening_name = candidate
+            break
+
+    acc_white = accuracy.get("white", 0.0)
+    acc_black = accuracy.get("black", 0.0)
+
+    if opening_name:
+        headline = (
+            f"Partida iniciada na {opening_name}. "
+            f"Precisão: Brancas {acc_white}% e Pretas {acc_black}%."
+        )
+    else:
+        headline = (
+            f"Análise concluída com precisão de {acc_white}% para as Brancas "
+            f"e {acc_black}% para as Pretas."
+        )
+
+    turning_entry: dict[str, Any] | None = None
+    biggest_loss = -1.0
+    for item in per_ply:
+        if item.get("ply", 0) <= 0:
+            continue
+        loss = float(item.get("expectedPointsLoss", 0.0))
+        if loss > biggest_loss:
+            biggest_loss = loss
+            turning_entry = item
+
+    turning_point_ply: int | None = None
+    turning_point_label: str | None = None
+    if turning_entry and biggest_loss >= 0.08:
+        turning_point_ply = int(turning_entry["ply"])
+        side_pt = "Brancas" if turning_entry.get("moverColor") == "white" else "Pretas"
+        san_move = (
+            san_moves[turning_point_ply - 1]
+            if 0 < turning_point_ply <= len(san_moves)
+            else ""
+        )
+        cls_key = turning_entry.get("classification") or ""
+        cls_label = CLASSIFICATION_META.get(cls_key, {}).get("label", "Momento decisivo")
+        move_part = f"{cls_label}: {san_move}" if san_move else cls_label
+        turning_point_label = (
+            f"Ir para o momento chave (lance {turning_point_ply} - {side_pt}): {move_part}"
+        )
+
+    total_blunders = summary["white"].get("blunder", 0) + summary["black"].get("blunder", 0)
+    total_mistakes = summary["white"].get("mistake", 0) + summary["black"].get("mistake", 0)
+    total_inaccuracies = summary["white"].get("inaccuracy", 0) + summary["black"].get("inaccuracy", 0)
+    total_great_brilliant = (
+        summary["white"].get("brilliant", 0)
+        + summary["black"].get("brilliant", 0)
+        + summary["white"].get("great", 0)
+        + summary["black"].get("great", 0)
+    )
+    total_best_exc = (
+        summary["white"].get("best", 0)
+        + summary["black"].get("best", 0)
+        + summary["white"].get("excellent", 0)
+        + summary["black"].get("excellent", 0)
+    )
+
+    if total_blunders > 0:
+        improvement_tip = (
+            f"Houve {total_blunders} capivarada(s) na partida. "
+            "Antes de jogar, cheque se a peça fica sem defesa ou abre temas táticos."
+        )
+    elif total_mistakes > 0:
+        improvement_tip = (
+            f"{total_mistakes} erro(s) custaram vantagem relevante. "
+            "Compare sempre o lance escolhido com a melhor resposta do adversário."
+        )
+    elif total_inaccuracies > 0:
+        improvement_tip = (
+            f"{total_inaccuracies} imprecisão(ões) reduziram a precisão. "
+            "Refine a coordenação das peças e a escolha entre lances sólidos e ativos."
+        )
+    else:
+        improvement_tip = (
+            "Jogo muito consistente! Mantenha o cálculo profundo "
+            "em posições tensas e finais."
+        )
+
+    if total_great_brilliant > 0:
+        strength_tip = (
+            f"Você encontrou {total_great_brilliant} lance(s) de alto impacto "
+            "(Brilhante / Grande Lance) que pressionaram a posição."
+        )
+    elif total_best_exc > 0:
+        strength_tip = (
+            f"Boa precisão em {total_best_exc} lance(s) entre Melhores e Excelentes."
+        )
+    else:
+        strength_tip = (
+            "Partida concluída com registro completo para revisar cada posição."
+        )
+
+    return {
+        "headline": headline,
+        "openingName": opening_name,
+        "turningPointPly": turning_point_ply,
+        "turningPointLabel": turning_point_label,
+        "improvementTip": improvement_tip,
+        "strengthTip": strength_tip,
+    }
+
 def analyze_game_with_stockfish(
     history: list[dict[str, Any]],
     time_per_move: float = 0.08,
@@ -796,6 +910,16 @@ def analyze_game_with_stockfish(
         win_percent_history,
     )
 
+    coach_report = build_match_coach_report(
+        per_ply=per_ply,
+        summary=summary,
+        accuracy={
+            "white": white_accuracy,
+            "black": black_accuracy,
+        },
+        san_moves=san_moves,
+    )
+
     return {
         "engine": "stockfish",
         "analysisDepth": safe_depth,
@@ -811,4 +935,5 @@ def analyze_game_with_stockfish(
             "white": None,
             "black": None,
         },
+        "coachReport": coach_report,
     }

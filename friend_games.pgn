@@ -20455,3 +20455,455 @@ Nd2 Bd5 22. Bxd5 Qxd5 23. Rc1 c6 24. Rbc2 Rbc8 25. Qf4 e5 26. dxe5 fxe5 27.
 Qxa4 Ra8 28. Qxa8 Rxa8 29. Nf3 Qd3 30. Rc3 Qd2 31. Nxd2 e4 32. Nxe4 Bxc3 33.
 Rxc3 Rxa2 34. Rxc6 Ra1+ 35. Rc1 Rxc1+ 36. Bxc1 Kg7 37. Kf1 h6 38. Ke2 g5 39.
 Kf3 Kg6 40. Nxg5 h5 41. Ke4 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "Reebuq"]
+[Result "1-0"]
+[CurrentPosition "1R4k1/5ppp/p3p3/2Nr4/3n4/P2P4/3Q1PPP/6K1 b - - 8 25"]
+[Timezone "UTC"]
+[ECO "B40"]
+[ECOUrl "https://www.chess.com/openings/Sicilian-Defense-French-Variation-3.Nc3-Nc6-4.d4"]
+[UTCDate "2026.11.29"]
+[UTCTime "01:42:16"]
+[WhiteElo "463"]
+[BlackElo "453"]
+[TimeControl "180"]
+[Termination "deidaradzn won by resignation"]
+[StartTime "01:42:16"]
+[EndDate "2026.11.29"]
+[EndTime "01:47:29"]
+[Link "https://www.chess.com/game/live/188261323798"]
+
+1. e4 c5 2. Nf3 Nc6 3. Nc3 e6 4. d4 d5 5. dxc5 Bxc5 6. Bd3 Nge7 7. O-O b6 8.
+Qe2 Bb7 9. Be3 d4 10. Rad1 dxe3 11. Bb5 O-O 12. Rxd8 Rfxd8 13. a3 Rd2 14. Nxd2
+exd2 15. Qxd2 Ne5 16. b4 a6 17. Bd3 Rd8 18. bxc5 Bxe4 19. Nxe4 Nxd3 20. cxd3
+bxc5 21. Nxc5 Nf5 22. Nb7 Rd7 23. Rb1 Nd4 24. Nc5 Rd5 25. Rb8+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "isuymm"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "8/p7/8/4p3/8/1PQ2P2/P5KP/3k4 w - - 1 45"]
+[Timezone "UTC"]
+[ECO "B00"]
+[ECOUrl "https://www.chess.com/openings/Nimzowitsch-Defense-2.d4-e6-3.Nf3-d5-4.e5"]
+[UTCDate "2026.11.29"]
+[UTCTime "01:13:23"]
+[WhiteElo "438"]
+[BlackElo "455"]
+[TimeControl "180"]
+[Termination "deidaradzn won on time"]
+[StartTime "01:13:23"]
+[EndDate "2026.11.29"]
+[EndTime "01:19:03"]
+[Link "https://www.chess.com/game/live/188260212858"]
+
+1. e4 e6 2. Nf3 d5 3. e5 Nc6 4. d4 f6 5. Be3 g6 6. exf6 Nxf6 7. Bg5 Be7 8. Ne5
+Nxd4 9. Qxd4 c5 10. Bb5+ Bd7 11. Bxd7+ Nxd7 12. Bxe7 Qxe7 13. Nxd7 Qxd7 14.
+Qxh8+ Ke7 15. Qxa8 Qa4 16. O-O d4 17. Qxb7+ Kd6 18. b3 Qa5 19. Nd2 e5 20. Ne4+
+Ke6 21. Qxh7 Qb4 22. Qxg6+ Kd5 23. Qd6+ Kxe4 24. f3+ Ke3 25. Qh6+ Ke2 26. Rae1+
+Qxe1 27. Rxe1+ Kxe1 28. Qh4+ Kd2 29. Qf2+ Kc3 30. g4 c4 31. g5 d3 32. cxd3 cxd3
+33. g6 d2 34. Qe3+ Kc2 35. Qc5+ Kd1 36. g7 Ke2 37. Qc4+ Ke1 38. Qc3 Ke2 39.
+g8=Q d1=Q+ 40. Kg2 Qf1+ 41. Kg3 Qf2+ 42. Kh3 Qf1+ 43. Qg2+ Qxg2+ 44. Kxg2 Kd1
+0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "amku0897"]
+[Result "1-0"]
+[CurrentPosition "2rqk2r/pbpp1p1p/1p3Np1/8/4P3/2Q1B3/PPP2PPP/2KR1B1R b k - 2 12"]
+[Timezone "UTC"]
+[ECO "B06"]
+[ECOUrl "https://www.chess.com/openings/Modern-Defense-with-1-e4-2.d4-Bg7-3.Nf3"]
+[UTCDate "2026.11.29"]
+[UTCTime "01:11:41"]
+[WhiteElo "447"]
+[BlackElo "436"]
+[TimeControl "180"]
+[Termination "deidaradzn won - game abandoned"]
+[StartTime "01:11:41"]
+[EndDate "2026.11.29"]
+[EndTime "01:12:36"]
+[Link "https://www.chess.com/game/live/188260147428"]
+
+1. e4 g6 2. Nf3 Bg7 3. d4 b6 4. Nc3 Bb7 5. Be3 Nc6 6. Qd3 Nf6 7. O-O-O e5 8.
+dxe5 Nxe5 9. Nxe5 Ng4 10. Nxg4 Bxc3 11. Qxc3 Rc8 12. Nf6+ 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "coriolis77"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "8/7p/k1p3p1/P2b4/1P1b3P/6P1/5P1K/4r3 w - - 1 35"]
+[Timezone "UTC"]
+[ECO "C02"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Advance-Variation"]
+[UTCDate "2026.11.28"]
+[UTCTime "15:49:44"]
+[WhiteElo "412"]
+[BlackElo "439"]
+[TimeControl "180"]
+[Termination "deidaradzn won by resignation"]
+[StartTime "15:49:44"]
+[EndDate "2026.11.28"]
+[EndTime "15:54:09"]
+[Link "https://www.chess.com/game/live/188227333702"]
+
+1. e4 e6 2. e5 d5 3. d4 f6 4. Qe2 Nc6 5. Nf3 g6 6. exf6 Nxf6 7. Bg5 Be7 8. Ne5
+Qd6 9. Nxc6 Qxc6 10. Nc3 Bd7 11. Qe3 O-O-O 12. a3 Ng4 13. Bb5 Nxe3 14. Bxc6
+Bxc6 15. Bxe3 Rhf8 16. O-O Rf5 17. Ne2 e5 18. c3 Bf6 19. dxe5 Rxe5 20. Rfe1 Bb5
+21. Bxa7 b6 22. b3 Kb7 23. Bxb6 Kxb6 24. a4 Bxe2 25. a5+ Ka6 26. Ra2 c6 27. b4
+Bc4 28. Raa1 Rde8 29. h3 Rxe1+ 30. Rxe1 Rxe1+ 31. Kh2 Be5+ 32. g3 d4 33. cxd4
+Bxd4 34. h4 Bd5 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "yobeefismine"]
+[Result "1-0"]
+[CurrentPosition "r2kQ3/p1p3p1/1p1b3p/3P3B/3P4/8/1P4PP/R5K1 b - - 3 23"]
+[Timezone "UTC"]
+[ECO "D00"]
+[ECOUrl "https://www.chess.com/openings/Queens-Pawn-Opening-Blackmar-Gambit-2...dxe4"]
+[UTCDate "2026.11.28"]
+[UTCTime "15:44:08"]
+[WhiteElo "431"]
+[BlackElo "433"]
+[TimeControl "180"]
+[Termination "deidaradzn won by checkmate"]
+[StartTime "15:44:08"]
+[EndDate "2026.11.28"]
+[EndTime "15:49:35"]
+[Link "https://www.chess.com/game/live/188226931104"]
+
+1. e4 d5 2. d4 dxe4 3. f3 exf3 4. Nxf3 Nf6 5. c4 e6 6. Nc3 Nc6 7. Bg5 Nb4 8. a3
+h6 9. Bxf6 Qxf6 10. axb4 b6 11. Be2 Bxb4 12. O-O Bb7 13. Ne5 Qe7 14. Nxf7 Rf8
+15. Bh5 e5 16. Nxe5+ Kd8 17. Nd5 Rxf1+ 18. Qxf1 Bxd5 19. cxd5 Bd6 20. Nc6+ Kd7
+21. Nxe7 Kxe7 22. Qf7+ Kd8 23. Qe8# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "plmkkk"]
+[Black "deidaradzn"]
+[Result "1-0"]
+[CurrentPosition "1r2r2k/6Qp/4N3/p2q4/8/1pN1P3/P5PP/R4RK1 b - - 0 28"]
+[Timezone "UTC"]
+[ECO "A00"]
+[ECOUrl "https://www.chess.com/openings/Mieses-Opening-1...d5"]
+[UTCDate "2026.11.28"]
+[UTCTime "15:14:41"]
+[WhiteElo "429"]
+[BlackElo "423"]
+[TimeControl "180"]
+[Termination "plmkkk won by checkmate"]
+[StartTime "15:14:41"]
+[EndDate "2026.11.28"]
+[EndTime "15:19:23"]
+[Link "https://www.chess.com/game/live/188224849932"]
+
+1. d3 d5 2. e3 Nf6 3. f4 Nc6 4. c4 e5 5. d4 Bd6 6. fxe5 Bb4+ 7. Bd2 Ne4 8. Bxb4
+Nxb4 9. Qa4+ Nc6 10. cxd5 Bd7 11. dxc6 bxc6 12. Ba6 c5 13. Bb5 c6 14. Bxc6 Bxc6
+15. Qxc6+ Ke7 16. Qxe4 Rc8 17. d5 Re8 18. Nf3 Kf8 19. e6 Kg8 20. O-O Rb8 21. b3
+a5 22. Nc3 c4 23. exf7+ Kxf7 24. Qf4+ Kg8 25. Ng5 cxb3 26. Qf7+ Kh8 27. Ne6
+Qxd5 28. Qxg7# 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "Suzeeeei"]
+[Result "1-0"]
+[CurrentPosition "r1bqkb1r/3pnp1p/ppnN2p1/2p1p3/4P3/1PP2N2/PB1P1PPP/R2QKB1R b KQkq - 1 8"]
+[Timezone "UTC"]
+[ECO "B23"]
+[ECOUrl "https://www.chess.com/openings/Closed-Sicilian-Defense-Traditional-Line-3.Nf3-e5"]
+[UTCDate "2026.11.28"]
+[UTCTime "15:13:39"]
+[WhiteElo "431"]
+[BlackElo "394"]
+[TimeControl "180"]
+[Termination "deidaradzn won by checkmate"]
+[StartTime "15:13:39"]
+[EndDate "2026.11.28"]
+[EndTime "15:14:26"]
+[Link "https://www.chess.com/game/live/188224777294"]
+
+1. e4 c5 2. Nf3 Nc6 3. Nc3 e5 4. b3 Nge7 5. Bb2 b6 6. Nb5 g6 7. c3 a6 8. Nd6#
+1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "Gaurav-1809"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "8/8/k1p5/2P5/2n3q1/7K/4b2P/8 w - - 2 50"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Knight-Variation-2...d5-3.exd5-exd5"]
+[UTCDate "2026.11.28"]
+[UTCTime "15:03:59"]
+[WhiteElo "407"]
+[BlackElo "424"]
+[TimeControl "180"]
+[Termination "deidaradzn won by checkmate"]
+[StartTime "15:03:59"]
+[EndDate "2026.11.28"]
+[EndTime "15:09:46"]
+[Link "https://www.chess.com/game/live/188224104578"]
+
+1. e4 e6 2. Nf3 d5 3. exd5 exd5 4. Qe2+ Qe7 5. Qxe7+ Bxe7 6. Nc3 Be6 7. Ne5 f6
+8. Nf3 Nc6 9. Bb5 O-O-O 10. Bxc6 bxc6 11. O-O d4 12. Ne4 Bd5 13. Nxd4 Bxe4 14.
+Re1 Rxd4 15. d3 Bf5 16. c3 Rxd3 17. g4 Bxg4 18. f4 Rd1 19. Rxd1 Bxd1 20. Be3
+Bf3 21. Bxa7 Nh6 22. Re1 Bd6 23. Kf2 Bg4 24. Re4 f5 25. Ra4 Bxf4 26. Be3 Bxe3+
+27. Kxe3 Re8+ 28. Kf4 Re4+ 29. Rxe4 fxe4 30. Kxe4 g5 31. Ke5 Kd7 32. a4 c5 33.
+a5 Kc8 34. b4 Kb8 35. bxc5 c6 36. Kd6 Bf3 37. a6 Nf7+ 38. Kd7 Ka7 39. Kc7 Kxa6
+40. c4 Ne5 41. Kd6 Nxc4+ 42. Kc7 g4 43. Kd7 h5 44. Ke6 h4 45. Kf5 g3 46. Kf4
+Be2 47. Kg5 g2 48. Kxh4 g1=Q 49. Kh3 Qg4# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "Alimkhan99"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "2r1r1k1/pp5p/8/7p/3P4/3P4/1P5P/R2Kq3 w - - 0 27"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense"]
+[UTCDate "2026.11.28"]
+[UTCTime "14:55:42"]
+[WhiteElo "394"]
+[BlackElo "416"]
+[TimeControl "180"]
+[Termination "deidaradzn won by checkmate"]
+[StartTime "14:55:42"]
+[EndDate "2026.11.28"]
+[EndTime "15:00:26"]
+[Link "https://www.chess.com/game/live/188223531316"]
+
+1. e4 e6 2. Qf3 d5 3. Nc3 d4 4. Nb5 Bd7 5. a4 Bxb5 6. axb5 c6 7. bxc6 Nxc6 8.
+Bc4 Nf6 9. c3 Ne5 10. Qg3 Nxc4 11. cxd4 Nxe4 12. Qd3 f5 13. Qxc4 Rc8 14. Qxe6+
+Be7 15. Qxf5 Nd6 16. Qh5+ Nf7 17. Nf3 O-O 18. Ng5 Nxg5 19. d3 g6 20. Bxg5 gxh5
+21. Bxe7 Qxe7+ 22. Kd2 Qg5+ 23. Ke2 Qxg2 24. Kd2 Qxf2+ 25. Kd1 Rfe8 26. Re1
+Qxe1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "omgchesslove"]
+[Result "0-1"]
+[CurrentPosition "r4rk1/pp4pp/2p5/6b1/2q5/2PRBNP1/PP2KP1P/7R w - - 3 19"]
+[Timezone "UTC"]
+[ECO "C26"]
+[ECOUrl "https://www.chess.com/openings/Vienna-Game-Falkbeer-Variation-3.d4"]
+[UTCDate "2026.11.28"]
+[UTCTime "12:13:34"]
+[WhiteElo "408"]
+[BlackElo "401"]
+[TimeControl "180"]
+[Termination "omgchesslove won on time"]
+[StartTime "12:13:34"]
+[EndDate "2026.11.28"]
+[EndTime "12:19:11"]
+[Link "https://www.chess.com/game/live/188212604004"]
+
+1. e4 Nf6 2. Nc3 e5 3. d4 d5 4. Qd3 exd4 5. Qxd4 Nc6 6. Qe3 dxe4 7. Nxe4 Nb4 8.
+Bd3 Nxe4 9. Bxe4 c6 10. c3 f5 11. Bxf5+ Be7 12. Bxc8 Nc2+ 13. Ke2 Nxe3 14. Bxe3
+Qxc8 15. Nf3 Qg4 16. Rad1 O-O 17. g3 Qc4+ 18. Rd3 Bg5 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "Balsse"]
+[Result "0-1"]
+[CurrentPosition "4r1k1/5p1p/6pK/p6q/7P/8/8/8 w - - 2 35"]
+[Timezone "UTC"]
+[ECO "B01"]
+[ECOUrl "https://www.chess.com/openings/Scandinavian-Defense"]
+[UTCDate "2026.11.28"]
+[UTCTime "08:33:36"]
+[WhiteElo "417"]
+[BlackElo "436"]
+[TimeControl "180"]
+[Termination "Balsse won by checkmate"]
+[StartTime "08:33:36"]
+[EndDate "2026.11.28"]
+[EndTime "08:37:55"]
+[Link "https://www.chess.com/game/live/188200269250"]
+
+1. e4 d5 2. Nf3 d4 3. c3 c5 4. b3 Nc6 5. Bb2 e5 6. Bb5 Ne7 7. Ba4 b5 8. Bxb5 a6
+9. Ba4 Bd7 10. O-O a5 11. Na3 Rb8 12. Nc4 g6 13. Qc2 Bg7 14. Bxc6 Nxc6 15. Qd3
+O-O 16. cxd4 cxd4 17. Nfxe5 Bxe5 18. Nxe5 Nxe5 19. Bxd4 Bb5 20. Qf3 Nxf3+ 21.
+gxf3 Bxf1 22. Rxf1 Qxd4 23. Rc1 Qxd2 24. Rc7 Rbc8 25. Rxc8 Rxc8 26. Kg2 Qxa2
+27. Kg3 Qxb3 28. h3 Re8 29. Kg4 Qc2 30. f4 Qxf2 31. h4 Qd4 32. f5 Qxe4+ 33. Kg5
+Qxf5+ 34. Kh6 Qh5# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "Gerod98"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "8/2p2r2/8/7p/7k/8/5q2/3Kr3 w - - 8 57"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Knight-Variation-2...d5-3.e5"]
+[UTCDate "2026.11.28"]
+[UTCTime "00:19:37"]
+[WhiteElo "387"]
+[BlackElo "425"]
+[TimeControl "180"]
+[Termination "deidaradzn won by checkmate"]
+[StartTime "00:19:37"]
+[EndDate "2026.11.28"]
+[EndTime "00:25:49"]
+[Link "https://www.chess.com/game/live/188180677354"]
+
+1. e4 e6 2. Nf3 d5 3. e5 Nc6 4. c3 f6 5. d4 g6 6. Be3 Bg7 7. Nbd2 fxe5 8. Nxe5
+Nxe5 9. dxe5 Bxe5 10. Qe2 Nf6 11. O-O-O Qd6 12. Qe1 Bd7 13. Bd3 O-O-O 14. Qe2
+Rhf8 15. Bh6 Rf7 16. g3 Nh5 17. f4 Bg7 18. f5 exf5 19. Bf4 Nxf4 20. gxf4 Qxf4
+21. Rhf1 Qd6 22. b4 Re8 23. Qf2 Be6 24. a3 b6 25. Rde1 Bxc3 26. Bc4 Bxd2+ 27.
+Kxd2 f4 28. Bxd5 Qxd5+ 29. Kc1 Qc4+ 30. Kb2 Qa2+ 31. Kc1 Qxf2 32. Rxf2 g5 33.
+Rxe6 Rxe6 34. Rd2 h5 35. b5 a6 36. h3 Kb7 37. bxa6+ Kxa6 38. a4 b5 39. axb5+
+Kxb5 40. Rb2+ Kc5 41. Rc2+ Kd6 42. Rd2+ Ke5 43. Re2+ Kf6 44. Rf2 Kf5 45. Kd1 g4
+46. Kd2 gxh3 47. Kd3 h2 48. Rxh2 Kg4 49. Rh4+ Kxh4 50. Kd4 f3 51. Kc4 f2 52.
+Kc3 f1=Q 53. Kc2 Qf4 54. Kb3 Re3+ 55. Kc2 Qf2+ 56. Kd1 Re1# 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "moldi7"]
+[Result "1-0"]
+[CurrentPosition "7k/3KB3/8/5NR1/8/8/8/8 b - - 16 58"]
+[Timezone "UTC"]
+[ECO "C45"]
+[ECOUrl "https://www.chess.com/openings/Scotch-Game-3...exd4-4.Nxd4-Nxd4-5.Qxd4"]
+[UTCDate "2026.11.28"]
+[UTCTime "00:13:11"]
+[WhiteElo "418"]
+[BlackElo "406"]
+[TimeControl "180"]
+[Termination "deidaradzn won on time"]
+[StartTime "00:13:11"]
+[EndDate "2026.11.28"]
+[EndTime "00:19:29"]
+[Link "https://www.chess.com/game/live/188180423334"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 Nf6 6. Nc3 g6 7. Bg5 Bg7 8.
+e5 O-O 9. exf6 Bxf6 10. Bxf6 Qe8+ 11. Qe4 Qxe4+ 12. Nxe4 d5 13. Nc3 Bf5 14.
+O-O-O c6 15. Bd3 Bxd3 16. Rxd3 Rae8 17. Kd2 b5 18. b4 a6 19. a4 bxa4 20. Nxa4
+h5 21. Bd4 f6 22. Bc5 Rf7 23. Re1 Rxe1 24. Kxe1 f5 25. Nb2 g5 26. c4 f4 27. g3
+fxg3 28. fxg3 h4 29. cxd5 cxd5 30. Rxd5 hxg3 31. hxg3 g4 32. Rg5+ Kh7 33. Rxg4
+Rf5 34. Nd3 Rf3 35. Ke2 Rf6 36. Be7 Rf7 37. Re4 Rg7 38. Nc5 Rxg3 39. Nxa6 Rg7
+40. b5 Rg2+ 41. Ke3 Rb2 42. Re5 Rb1 43. b6 Re1+ 44. Kd4 Rd1+ 45. Kc5 Rc1+ 46.
+Kd6 Rd1+ 47. Ke6 Kg7 48. b7 Rb1 49. b8=Q Rxb8 50. Nxb8 Kg6 51. Rg5+ Kh6 52. Nc6
+Kh7 53. Nd4 Kh6 54. Nf5+ Kh7 55. Ke5 Kh8 56. Kd5 Kh7 57. Kc6 Kh8 58. Kd7 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "RefinedDiagram"]
+[Black "deidaradzn"]
+[Result "0-1"]
+[CurrentPosition "5k1r/ppp2Ppp/4b3/8/1n6/6P1/PP5b/3K4 w - - 0 23"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-La-Bourdonnais-Reuter-Gambit"]
+[UTCDate "2026.11.28"]
+[UTCTime "00:07:56"]
+[WhiteElo "289"]
+[BlackElo "410"]
+[TimeControl "180"]
+[Termination "deidaradzn won by resignation"]
+[StartTime "00:07:56"]
+[EndDate "2026.11.28"]
+[EndTime "00:11:30"]
+[Link "https://www.chess.com/game/live/188180212608"]
+
+1. e4 e6 2. f4 d5 3. Nf3 dxe4 4. Ng1 Nc6 5. Nc3 Nf6 6. g3 e5 7. d3 Bf5 8. dxe4
+Nxe4 9. Nce2 Bc5 10. Qxd8+ Rxd8 11. fxe5 Nf2 12. Bg2 Nxh1 13. Bxh1 Bxg1 14. Nf4
+Nd4 15. Nd5 Nxc2+ 16. Kd1 Nxa1 17. Bd2 Rxd5 18. Bxd5 Bxh2 19. Bb4 Nc2 20. e6
+Nxb4 21. exf7+ Kf8 22. Be6 Bxe6 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "aLinWaDioR"]
+[Black "deidaradzn"]
+[Result "1-0"]
+[CurrentPosition "6k1/pp3pp1/8/8/8/3K4/2r2P1P/1q6 b - - 1 33"]
+[Timezone "UTC"]
+[ECO "C00"]
+[ECOUrl "https://www.chess.com/openings/French-Defense-Knight-Variation-Two-Knights-Variation-3...Nf6-4.exd5-exd5"]
+[UTCDate "2026.11.28"]
+[UTCTime "00:01:57"]
+[WhiteElo "482"]
+[BlackElo "403"]
+[TimeControl "180"]
+[Termination "aLinWaDioR won on time"]
+[StartTime "00:01:57"]
+[EndDate "2026.11.28"]
+[EndTime "00:07:26"]
+[Link "https://www.chess.com/game/live/188179972974"]
+
+1. e4 e6 2. Nf3 d5 3. Nc3 Nf6 4. exd5 exd5 5. Bb5+ Bd7 6. Ne5 c6 7. d4 cxb5 8.
+Bg5 Be7 9. Bxf6 Bxf6 10. Ng4 h5 11. Ne3 Nc6 12. Ncxd5 Bxd4 13. Qf3 O-O 14. Qxh5
+Bxb2 15. Rd1 Qa5+ 16. Rd2 Qxa2 17. O-O Bc3 18. Rdd1 Bd4 19. Nf5 Qxd5 20. Ne7+
+Nxe7 21. Qxd5 Nxd5 22. Rxd4 Bc6 23. Rxd5 Bxd5 24. Rd1 Bxg2 25. Kxg2 Rfd8 26.
+Rxd8+ Rxd8 27. Kg3 Rd2 28. Kg4 Rxc2 29. Kh5 b4 30. Kg4 b3 31. Kf3 b2 32. Ke3
+b1=Q 33. Kd3 1-0
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.27"]
+[Round "-"]
+[White "deidaradzn"]
+[Black "DRhisham10"]
+[Result "0-1"]
+[CurrentPosition "N4bnr/pp2kppp/8/1b6/5q2/8/PPP2PPP/3RK2R w K - 0 14"]
+[Timezone "UTC"]
+[ECO "C45"]
+[ECOUrl "https://www.chess.com/openings/Scotch-Game-3...exd4-4.Nxd4-Nxd4-5.Qxd4"]
+[UTCDate "2026.11.27"]
+[UTCTime "23:39:57"]
+[WhiteElo "410"]
+[BlackElo "435"]
+[TimeControl "180"]
+[Termination "DRhisham10 won - game abandoned"]
+[StartTime "23:39:57"]
+[EndDate "2026.11.27"]
+[EndTime "23:43:13"]
+[Link "https://www.chess.com/game/live/188179058444"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 c6 6. Nc3 d5 7. exd5 cxd5
+8. Nxd5 Be6 9. Bb5+ Bd7 10. Bf4 Bxb5 11. Nc7+ Ke7 12. Nxa8 Qxd4 13. Rd1 Qxf4
+0-1

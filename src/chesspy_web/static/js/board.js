@@ -61,6 +61,13 @@ const analysisRatingWhiteEl = document.getElementById("analysis-rating-white");
 const analysisRatingBlackEl = document.getElementById("analysis-rating-black");
 const analysisMovesBody = document.getElementById("analysis-moves-body");
 
+const coachCardEl = document.getElementById("coach-analysis-card");
+const coachHeadlineEl = document.getElementById("coach-headline");
+const coachImprovementEl = document.getElementById("coach-improvement");
+const coachStrengthEl = document.getElementById("coach-strength");
+const coachBadgeEl = document.getElementById("coach-badge");
+const coachJumpBtnEl = document.getElementById("coach-jump-turning-point");
+
 const analysisBtnStart = document.getElementById("analysis-btn-start");
 const analysisBtnPrev = document.getElementById("analysis-btn-prev");
 const analysisBtnNext = document.getElementById("analysis-btn-next");
@@ -194,7 +201,7 @@ let arrowHoverCell = null;
 let analysisGame = null;
 let analysisPly = 0;
 let analysisFlipped = false;
-let analysisReport = null; // { engine?: "stockfish", perPly: [...], summary: {...} }
+let analysisReport = null; // { engine?: "stockfish", perPly: [...], summary: {...}, coachReport: {...} }
 const analysisCustomArrows = [];
 let isAnalysisRightDrawing = false;
 let analysisArrowStart = null;
@@ -1201,10 +1208,6 @@ function renderBoard() {
 // ANÁLISE DE PARTIDA (3 CAMADAS: STOCKFISH + EP/CAPS2 + TREINADOR)
 // --------------------------------------------------
 
-// A análise oficial vem do Stockfish no backend.
-// Não existe fallback por contagem de material: ele produzia avaliações
-// e classificações que não representavam a posição real.
-
 function getClassificationBadgeStyleKey(classificationKey) {
     return classificationKey === "best" || classificationKey === "excellent"
         ? "good"
@@ -1329,6 +1332,71 @@ function renderAnalysisClassificationSummary() {
     }
 }
 
+function renderCoachAnalysisCard(reportData, currentPly = 0, plyInfo = null) {
+    const insightsCardEl = document.getElementById("coach-insights-card");
+    const improvementBoxEl = document.getElementById("coach-improvement-box");
+    const strengthBoxEl = document.getElementById("coach-strength-box");
+
+    if (!coachCardEl) {
+        return;
+    }
+
+    if (!analysisGame || !reportData) {
+        coachCardEl.hidden = true;
+        if (insightsCardEl) insightsCardEl.hidden = true;
+        return;
+    }
+
+    const coachReport = reportData.coachReport || {};
+    coachCardEl.hidden = false;
+
+    if (currentPly > 0 && plyInfo?.commentary) {
+        if (coachBadgeEl) coachBadgeEl.textContent = `Lance ${currentPly}`;
+        if (coachHeadlineEl) coachHeadlineEl.textContent = plyInfo.commentary;
+    } else {
+        if (coachBadgeEl) coachBadgeEl.textContent = "Resumo";
+        if (coachHeadlineEl) {
+            coachHeadlineEl.textContent =
+                coachReport.headline ||
+                "Análise concluída. Navegue pelos lances para ver detalhes do treinador.";
+        }
+    }
+
+    const hasImprovement = Boolean(coachReport.improvementTip);
+    const hasStrength = Boolean(coachReport.strengthTip);
+
+    if (coachImprovementEl) {
+        coachImprovementEl.textContent = coachReport.improvementTip || "";
+    }
+    if (improvementBoxEl) {
+        improvementBoxEl.hidden = !hasImprovement;
+    }
+
+    if (coachStrengthEl) {
+        coachStrengthEl.textContent = coachReport.strengthTip || "";
+    }
+    if (strengthBoxEl) {
+        strengthBoxEl.hidden = !hasStrength;
+    }
+
+    if (insightsCardEl) {
+        insightsCardEl.hidden = !hasImprovement && !hasStrength;
+    }
+
+    if (coachJumpBtnEl) {
+        if (coachReport.turningPointPly && coachReport.turningPointLabel) {
+            coachJumpBtnEl.hidden = false;
+            coachJumpBtnEl.textContent = String(coachReport.turningPointLabel);
+            coachJumpBtnEl.onclick = () => {
+                setAnalysisPly(Number(coachReport.turningPointPly));
+            };
+        } else {
+            coachJumpBtnEl.hidden = true;
+            coachJumpBtnEl.onclick = null;
+        }
+    }
+}
+
 function getAnalysisMaxPly() {
     if (
         !analysisGame ||
@@ -1365,8 +1433,6 @@ function renderAnalysisArrowsAndBadges(plyInfo, prevPlyInfo = null) {
     if (analysisPreviewArrowGroup) analysisPreviewArrowGroup.innerHTML = "";
     if (analysisBadgesLayer) analysisBadgesLayer.innerHTML = "";
 
-    // 1. Seta verde: melhor lance que a engine recomendava para esta jogada (prevPlyInfo.bestMove)
-    // ou para a posição inicial (ply 0 -> plyInfo.bestMove)
     const recommendedMove = analysisPly > 0 ? prevPlyInfo?.bestMove : plyInfo?.bestMove;
     if (analysisBestArrowGroup && recommendedMove) {
         const fromCell = squareToCell(recommendedMove.from);
@@ -1378,7 +1444,6 @@ function renderAnalysisArrowsAndBadges(plyInfo, prevPlyInfo = null) {
         }
     }
 
-    // 2. Seta âmbar: lance efetivamente jogado neste ply + badge de classificação
     const state = getAnalysisStateAtPly(analysisPly);
     if (plyInfo && state?.last_move) {
         const fromCell = squareToCell(state.last_move.from);
@@ -1421,7 +1486,6 @@ function renderAnalysisArrowsAndBadges(plyInfo, prevPlyInfo = null) {
         }
     }
 
-    // 3. Setas manuais feitas com botão direito na análise
     if (analysisSavedArrowsGroup) {
         for (const arrow of analysisCustomArrows) {
             if (!sameGridCell(arrow.from, arrow.to)) {
@@ -1554,6 +1618,7 @@ function renderAnalysisView() {
     );
     renderAnalysisMetrics();
     renderAnalysisClassificationSummary();
+    renderCoachAnalysisCard(analysisReport, analysisPly, plyInfo);
 
     if (analysisPlyLabel) {
         if (!analysisGame) {
