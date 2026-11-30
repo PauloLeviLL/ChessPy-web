@@ -210,6 +210,12 @@ def serialize_position(board: chess.Board, last_move=None) -> dict:
         winning_king = chess.square_name(board.king(not board.turn))
         losing_king = chess.square_name(board.king(board.turn))
 
+    is_auto_draw = (
+        not board.is_checkmate()
+        and not board.is_stalemate()
+        and board.is_game_over(claim_draw=False)
+    )
+
     return {
         "pieces": pieces,
         "turn": "white" if board.turn == chess.WHITE else "black",
@@ -217,6 +223,7 @@ def serialize_position(board: chess.Board, last_move=None) -> dict:
         "check_square": check_square,
         "checkmate": board.is_checkmate(),
         "stalemate": board.is_stalemate(),
+        "draw": is_auto_draw,
         "last_move": last_move,
         "winning_king": winning_king,
         "losing_king": losing_king,

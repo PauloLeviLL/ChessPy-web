@@ -726,7 +726,7 @@ def analyze_game_with_stockfish(
             mate_text = "-M0" if white_cp < 0 else "+M0"
             return white_cp, mate_text, None, 0, 0.0
 
-        if position.is_game_over(claim_draw=True):
+        if position.is_game_over(claim_draw=False):
             return 0, "0.0", None, 0, 0.0
 
         infos = engine.analyse(position, limit, multipv=2)
@@ -794,7 +794,7 @@ def analyze_game_with_stockfish(
         )
 
         for ply, san in enumerate(san_moves, start=1):
-            if board.is_game_over(claim_draw=True):
+            if board.is_game_over(claim_draw=False):
                 raise ValueError(
                     f"A partida contém lances após seu término "
                     f"(antes do lance {ply}: {san})."
