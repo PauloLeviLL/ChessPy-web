@@ -544,7 +544,29 @@ const BOARD_THEMES = {
     }
 };
 
+const BOARD_THEME_STORAGE_KEY = "chesspy_board_theme";
 let currentBoardTheme = "default";
+
+function applyBoardTheme(themeKey) {
+    currentBoardTheme = BOARD_THEMES[themeKey] ? themeKey : "default";
+
+    if (currentBoardTheme === "purple") {
+        document.documentElement.setAttribute("data-board-theme", "purple");
+    } else {
+        document.documentElement.removeAttribute("data-board-theme");
+    }
+
+    const label = document.getElementById("board-theme-label");
+    if (label) {
+        label.textContent = `Tabuleiro: ${BOARD_THEMES[currentBoardTheme].label}`;
+    }
+
+    try {
+        localStorage.setItem(BOARD_THEME_STORAGE_KEY, currentBoardTheme);
+    } catch {
+        // Ignora bloqueio de armazenamento em modo privado
+    }
+}
 
 
 function isBoardFlipped() {
@@ -3458,18 +3480,8 @@ document.addEventListener("click", event => {
         return;
     }
 
-    currentBoardTheme = currentBoardTheme === "default" ? "purple" : "default";
-
-    if (currentBoardTheme === "purple") {
-        document.documentElement.setAttribute("data-board-theme", "purple");
-    } else {
-        document.documentElement.removeAttribute("data-board-theme");
-    }
-
-    const label = document.getElementById("board-theme-label");
-    if (label) {
-        label.textContent = `Tabuleiro: ${BOARD_THEMES[currentBoardTheme].label}`;
-    }
+    const nextTheme = currentBoardTheme === "default" ? "purple" : "default";
+    applyBoardTheme(nextTheme);
 
     if (gameState) {
         renderBoard();
@@ -3498,6 +3510,19 @@ window.addEventListener("pagehide", () => {
 // --------------------------------------------------
 // INICIALIZAÇÃO (ABRE NA CONFIGURAÇÃO DE PARTIDA)
 // --------------------------------------------------
+
+// --------------------------------------------------
+// INICIALIZAÇÃO (ABRE NA CONFIGURAÇÃO DE PARTIDA)
+// --------------------------------------------------
+
+try {
+    const savedTheme = localStorage.getItem(BOARD_THEME_STORAGE_KEY);
+    if (savedTheme) {
+        applyBoardTheme(savedTheme);
+    }
+} catch {
+    // Fallback para tema padrão
+}
 
 initSettingsControls();
 switchFeatureTab("settings");
