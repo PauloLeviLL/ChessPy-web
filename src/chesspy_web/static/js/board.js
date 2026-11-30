@@ -30,6 +30,8 @@ const blackPlayerRole = document.getElementById("black-player-role");
 
 const whiteCapturesElement = document.getElementById("white-captures");
 const blackCapturesElement = document.getElementById("black-captures");
+const whiteMaterialAdvElement = document.getElementById("white-material-adv");
+const blackMaterialAdvElement = document.getElementById("black-material-adv");
 
 const undoButton = document.getElementById("btn-undo");
 const resetButton = document.getElementById("btn-reset");
@@ -925,9 +927,59 @@ function nextPosition() {
 // CAPTURAS
 // --------------------------------------------------
 
+const STANDARD_MATERIAL_VALUES = {
+    1: 1, // Peão
+    2: 3, // Cavalo
+    3: 3, // Bispo
+    4: 5, // Torre
+    5: 9, // Rainha
+    6: 0  // Rei
+};
+
+function calculateMaterialAdvantage(piecesMap = {}) {
+    let whiteTotal = 0;
+    let blackTotal = 0;
+
+    for (const piece of Object.values(piecesMap)) {
+        const value = STANDARD_MATERIAL_VALUES[piece.type] || 0;
+        if (piece.color === "white") {
+            whiteTotal += value;
+        } else if (piece.color === "black") {
+            blackTotal += value;
+        }
+    }
+
+    return whiteTotal - blackTotal;
+}
+
 function renderCaptures() {
+    const displayedState = getDisplayedState() || gameState;
+    if (!displayedState) {
+        return;
+    }
+
     whiteCapturesElement.textContent = (gameState.white_captures || []).join(" ") || "Nenhuma";
     blackCapturesElement.textContent = (gameState.black_captures || []).join(" ") || "Nenhuma";
+
+    const diff = calculateMaterialAdvantage(displayedState.pieces || {});
+
+    if (whiteMaterialAdvElement) {
+        if (diff > 0) {
+            whiteMaterialAdvElement.textContent = `+${diff}`;
+            whiteMaterialAdvElement.hidden = false;
+        } else {
+            whiteMaterialAdvElement.hidden = true;
+        }
+    }
+
+    if (blackMaterialAdvElement) {
+        if (diff < 0) {
+            blackMaterialAdvElement.textContent = `+${Math.abs(diff)}`;
+            blackMaterialAdvElement.hidden = false;
+        } else {
+            blackMaterialAdvElement.hidden = true;
+        }
+    }
 }
 
 
