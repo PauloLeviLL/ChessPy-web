@@ -20907,3 +20907,27 @@ b1=Q 33. Kd3 1-0
 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 c6 6. Nc3 d5 7. exd5 cxd5
 8. Nxd5 Be6 9. Bb5+ Bd7 10. Bf4 Bxb5 11. Nc7+ Ke7 12. Nxa8 Qxd4 13. Rd1 Qxf4
 0-1
+
+[Event "Live Chess"]
+[Site "Chess.com"]
+[Date "2026.11.29"]
+[Round "-"]
+[White "FrodoBgg"]
+[Black "deidaradzn"]
+[Result "1-0"]
+[CurrentPosition "r1bqkb1r/ppp1pppp/2n2n2/3P4/3P4/5N2/PP2PPPP/RNBQKB1R b KQkq - 0 4"]
+[Timezone "UTC"]
+[ECO "D02"]
+[ECOUrl "https://www.chess.com/openings/Queens-Pawn-Opening-Symmetrical-Variation-3.c4"]
+[UTCDate "2026.11.29"]
+[UTCTime "21:42:00"]
+[WhiteElo "488"]
+[BlackElo "455"]
+[TimeControl "180"]
+[Termination "FrodoBgg won - game abandoned"]
+[StartTime "21:42:00"]
+[EndDate "2026.11.29"]
+[EndTime "21:43:50"]
+[Link "https://www.chess.com/game/live/188328068288"]
+
+1. d4 d5 2. c4 Nf6 3. Nf3 Nc6 4. cxd5 1-0

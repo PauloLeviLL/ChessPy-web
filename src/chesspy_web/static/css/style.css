@@ -1956,26 +1956,38 @@ a {
     .analysis-layout {
         grid-template-columns: minmax(0, 1fr);
     }
+
     .sidebar {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         align-items: start;
     }
+
     .history-panel {
         grid-column: 1 / -1;
         grid-row: 1;
     }
+
+    .analysis-board-stage,
+    .analysis-controls-bar,
+    .analysis-legend-bar {
+        max-width: 100%;
+    }
 }
 
 @media (max-width: 600px) {
-    html, body {
+    html,
+    body {
         min-height: 100%;
     }
+
     .app-container {
         min-height: 100dvh;
         justify-content: flex-start;
     }
-    .main-content, .game-panel {
+
+    .main-content,
+    .game-panel {
         padding: 0;
         border: none;
         border-radius: 0;
@@ -1984,6 +1996,7 @@ a {
         flex: 1;
     }
 
+    /* Cabeçalho compacto e navegação mobile */
     .panel-header {
         padding: 8px 12px;
         background: #202024;
@@ -1993,13 +2006,17 @@ a {
         align-items: center;
         gap: 8px;
     }
-    .game-tabs, .panel-title p {
+
+    .game-tabs,
+    .panel-title p {
         display: none;
     }
+
     .panel-title h1 {
         font-size: 16px;
         color: #a1a1aa;
     }
+
     .board-theme-button {
         width: auto;
         min-width: 0;
@@ -2023,41 +2040,128 @@ a {
         text-align: center;
     }
 
+    /* Espaçamento interno das abas secundárias */
     #view-settings,
     #view-games,
     #view-analysis {
         padding: 12px;
     }
+
+    /* Aba Configuração de partida */
     .mode-grid {
         grid-template-columns: 1fr;
     }
+
     .time-row {
         grid-template-columns: 1fr;
         gap: 6px;
     }
+
     .level-steps {
         grid-template-columns: repeat(5, 1fr);
     }
+
+    /* Aba Histórico de partidas */
+    .games-table th,
+    .games-table td {
+        padding: 9px 8px;
+        font-size: 11px;
+    }
+
     .preview-actions,
     .analysis-sidebar-actions {
         grid-template-columns: 1fr;
+    }
+
+    /* Aba Análise de partida */
+    .analysis-layout {
+        padding-top: 6px;
+        gap: 14px;
     }
 
     .analysis-board-stage {
         grid-template-columns: 18px minmax(0, 1fr);
         gap: 6px;
     }
+
+    .eval-bar-column {
+        padding-bottom: 0;
+    }
+
+    .eval-bar-track {
+        min-height: 180px;
+    }
+
     .eval-score-tag {
         font-size: 8px;
+        padding: 1px 2px;
     }
+
+    .analysis-board-frame .board-with-coordinates {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr;
+        gap: 0;
+    }
+
+    .analysis-board-frame .board-wrapper {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .analysis-board-frame .rank-coordinates,
+    .analysis-board-frame .file-coordinates {
+        display: none;
+    }
+
     .analysis-controls-bar {
         flex-direction: column;
         align-items: stretch;
-    }
-    .analysis-nav-buttons {
-        justify-content: space-between;
+        gap: 8px;
+        padding: 9px 10px;
     }
 
+    .analysis-nav-buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+
+    .analysis-nav-buttons .icon-button {
+        width: 100%;
+        height: 36px;
+    }
+
+    .analysis-legend-bar {
+        gap: 10px;
+        font-size: 10px;
+    }
+
+    .coach-comment-card,
+    .coach-insights-card {
+        padding: 12px;
+    }
+
+    .coach-avatar {
+        width: 44px;
+        height: 44px;
+    }
+
+    .coach-avatar img {
+        width: 36px;
+        height: 36px;
+    }
+
+    #coach-jump-turning-point,
+    .coach-comment-card .coach-jump-btn {
+        font-size: 0.76rem;
+        padding: 9px 11px;
+    }
+
+    .analysis-moves-container {
+        height: 190px;
+    }
+
+    /* Aba Partida (layout estilo Chess.com mobile) */
     .game-layout {
         display: flex;
         flex-direction: column;
@@ -2066,14 +2170,16 @@ a {
         flex: 1;
         justify-content: center;
     }
-    #view-play .sidebar, #view-play .board-section {
+
+    #view-play .sidebar,
+    #view-play .board-section {
         display: contents;
     }
 
     #view-play .player-card {
         width: 100%;
-        min-height: 56px;
-        padding: 8px 15px;
+        min-height: 54px;
+        padding: 8px 14px;
         background: #2e3641 !important;
         border: none !important;
         border-radius: 0;
@@ -2081,21 +2187,42 @@ a {
         justify-content: space-between;
         align-items: center;
     }
-    #black-player-card { order: 1; }
-    #white-player-card { order: 3; }
 
-    .sidebar.flipped-players #white-player-card { order: 1; }
-    .sidebar.flipped-players #black-player-card { order: 3; }
+    #black-player-card {
+        order: 1;
+    }
 
-    #view-play .player-information { gap: 10px; }
+    #white-player-card {
+        order: 3;
+    }
+
+    .sidebar.flipped-players #white-player-card {
+        order: 1;
+    }
+
+    .sidebar.flipped-players #black-player-card {
+        order: 3;
+    }
+
+    #view-play .player-information {
+        gap: 10px;
+    }
+
     #view-play .player-avatar {
         width: 32px;
         height: 32px;
         border-radius: 2px;
-        background: white;
+        background: #ffffff;
     }
-    #view-play .player-details strong { font-size: 14px; color: white; }
-    #view-play .player-subtitle { display: none; }
+
+    #view-play .player-details strong {
+        font-size: 14px;
+        color: #ffffff;
+    }
+
+    #view-play .player-subtitle {
+        display: none;
+    }
 
     #view-play .player-timer {
         padding: 6px 12px;
@@ -2105,33 +2232,49 @@ a {
         background: rgba(0, 0, 0, 0.4);
         color: #e4e4e7;
     }
+
     #view-play .player-card.active-player .player-timer {
-        background: white;
+        background: #ffffff;
         color: #18181b;
         font-weight: 800;
     }
 
     #view-play .board-frame {
         order: 2;
-        width: 100vw;
-        max-width: 100vw;
+        width: 100%;
+        max-width: 100%;
         padding: 0;
     }
+
     #view-play .board-with-coordinates {
         grid-template-columns: 1fr;
         grid-template-rows: 1fr;
         gap: 0;
     }
-    #view-play .board-wrapper { grid-column: 1; grid-row: 1; }
-    #view-play .rank-coordinates, #view-play .file-coordinates { display: none; }
-    #view-play .board { border-left: none; border-right: none; }
+
+    #view-play .board-wrapper {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    #view-play .rank-coordinates,
+    #view-play .file-coordinates {
+        display: none;
+    }
+
+    #view-play .board {
+        border-left: none;
+        border-right: none;
+    }
 
     #view-play .board-footer {
         order: 4;
         max-width: 100%;
-        padding: 8px 15px;
+        padding: 8px 14px;
         background: #18181b;
         border-top: 1px solid var(--subborder);
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     #view-play .history-panel {
@@ -2141,30 +2284,55 @@ a {
         border: none;
         margin-top: auto;
     }
-    #view-play .history-table-container, #view-play .history-position, #view-play .captures-panel, #view-play .history-header h2 {
+
+    #view-play .history-table-container,
+    #view-play .history-position,
+    #view-play .captures-panel,
+    #view-play .history-header h2 {
         display: none;
     }
+
     #view-play .history-header {
-        min-height: 56px;
+        min-height: 54px;
         padding: 0 10px;
         border: none;
         justify-content: center;
     }
+
     #view-play .history-actions {
         width: 100%;
         justify-content: space-around;
     }
+
     #view-play .icon-button {
-        width: 45px;
-        height: 45px;
+        width: 44px;
+        height: 44px;
         background: transparent;
         border: none;
         font-size: 24px;
         color: #a1a1aa;
     }
-    #view-play .history-action-divider { display: none; }
 
-    .footer { display: none; }
+    #view-play .history-action-divider {
+        display: none;
+    }
+
+    #toast-stack {
+        right: 12px;
+        left: 12px;
+        bottom: 66px;
+        width: auto;
+        max-width: none;
+    }
+
+    .footer {
+        display: none;
+    }
+}
+
+/* ==================================================
+   CARD DO TREINADOR (ANÁLISE DE PARTIDA)
+   ================================================== */
 
 .coach-comment-card {
     display: flex;
@@ -2234,41 +2402,58 @@ a {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    padding: 10px 12px;
+    padding: 10px 13px;
     border-radius: 9px;
-    border: 1px solid #3f3f46 !important;
-    background: #1c1c20 !important;
-    background-color: #1c1c20 !important;
-    background-image: none !important;
-    color: #f4f4f5 !important;
-    -webkit-text-fill-color: #f4f4f5 !important;
-    opacity: 1 !important;
+    border: 1px solid #71717a;
+    background: #27272d;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     font-family: inherit;
     font-size: 0.8rem;
     font-weight: 600;
     text-align: left;
     cursor: pointer;
-    transition: background-color 0.15s ease, border-color 0.15s ease;
+    transform: translateY(0) scale(1);
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
 }
 
 #coach-jump-turning-point::after,
 .coach-comment-card .coach-jump-btn::after {
     content: "→";
-    font-size: 0.92rem;
-    color: #f87171 !important;
-    -webkit-text-fill-color: #f87171 !important;
+    font-size: 0.95rem;
+    color: #fca5a5;
     margin-left: 8px;
+    transition: transform 0.15s ease;
 }
 
 #coach-jump-turning-point:hover,
 #coach-jump-turning-point:focus-visible,
 .coach-comment-card .coach-jump-btn:hover,
 .coach-comment-card .coach-jump-btn:focus-visible {
-    background: #27272c !important;
-    background-color: #27272c !important;
-    border-color: #71717a !important;
-    color: #ffffff !important;
-    -webkit-text-fill-color: #ffffff !important;
+    background: #383842;
+    border-color: #d4d4d8;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px) scale(1.025);
+}
+
+#coach-jump-turning-point:hover::after,
+#coach-jump-turning-point:focus-visible::after,
+.coach-comment-card .coach-jump-btn:hover::after,
+.coach-comment-card .coach-jump-btn:focus-visible::after {
+    transform: translateX(4px);
+}
+
+#coach-jump-turning-point:active,
+.coach-comment-card .coach-jump-btn:active {
+    background: #202026;
+    border-color: #f87171;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    transform: translateY(0) scale(0.985);
 }
 
 .coach-insights-card {
@@ -2318,4 +2503,175 @@ a {
     color: #d4d4d8;
 }
 
+/* ==================================================
+   CARD DO TREINADOR (ANÁLISE DE PARTIDA)
+   ================================================== */
+
+.coach-comment-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+}
+
+.coach-top-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.coach-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+}
+
+.coach-avatar img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.coach-speech {
+    flex: 1;
+    min-width: 0;
+}
+
+.coach-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.coach-title {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f4f4f5;
+}
+
+.coach-message {
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: #e4e4e7;
+    margin: 0;
+}
+
+#coach-jump-turning-point,
+.coach-comment-card .coach-jump-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid #71717a;
+    background: #27272d;
+    color: #ffffff;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    transform: translateY(0) scale(1);
+    transition:
+        background-color 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+}
+
+#coach-jump-turning-point::after,
+.coach-comment-card .coach-jump-btn::after {
+    content: "→";
+    font-size: 0.95rem;
+    color: #fca5a5;
+    margin-left: 8px;
+    transition: transform 0.15s ease;
+}
+
+#coach-jump-turning-point:hover,
+#coach-jump-turning-point:focus-visible,
+.coach-comment-card .coach-jump-btn:hover,
+.coach-comment-card .coach-jump-btn:focus-visible {
+    background: #383842;
+    border-color: #d4d4d8;
+    color: #ffffff;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px) scale(1.025);
+}
+
+#coach-jump-turning-point:hover::after,
+#coach-jump-turning-point:focus-visible::after,
+.coach-comment-card .coach-jump-btn:hover::after,
+.coach-comment-card .coach-jump-btn:focus-visible::after {
+    transform: translateX(4px);
+}
+
+#coach-jump-turning-point:active,
+.coach-comment-card .coach-jump-btn:active {
+    background: #202026;
+    border-color: #f87171;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    transform: translateY(0) scale(0.985);
+}
+
+.coach-insights-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+}
+
+.coach-insight-box {
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid rgba(255, 255, 255, 0.25);
+}
+
+.coach-insight-box.improvement {
+    border-left-color: #f59e0b;
+}
+
+.coach-insight-box.strength {
+    border-left-color: #22c55e;
+}
+
+.coach-insight-label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.coach-insight-box.improvement .coach-insight-label {
+    color: #fbbf24;
+}
+
+.coach-insight-box.strength .coach-insight-label {
+    color: #4ade80;
+}
+
+.coach-insight-text {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.42;
+    color: #d4d4d8;
 }
