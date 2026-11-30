@@ -1920,7 +1920,7 @@ async function openGameInAnalysis(game) {
         ) {
             stopAnalysisReplay();
             analysisReport = stockfishReport;
-            analysisPly = getAnalysisMaxPly();
+            analysisPly = getAnalysisMaxPly() > 0 ? 1 : 0;
             renderAnalysisView();
             showToast("Revisão de partida concluída.");
         } else {
