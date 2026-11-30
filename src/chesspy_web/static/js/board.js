@@ -749,6 +749,12 @@ function updateStatus() {
         return;
     }
 
+    if (displayedState.draw) {
+        statusElement.textContent = "Empate automático.";
+        checkWarningElement.textContent = "EMPATE";
+        return;
+    }
+
     if (isBotTurn() && gameActive) {
         statusElement.textContent = `Bot (Nível ${activeConfig.botLevel}) pensando...`;
     } else {
@@ -2137,7 +2143,7 @@ function applyGameState(data) {
 
     viewPly = gameState.total_plies;
 
-    gameActive = !gameState.checkmate && !gameState.stalemate;
+    gameActive = !gameState.checkmate && !gameState.stalemate && !gameState.draw;
 
     renderBoard();
 }
@@ -2159,7 +2165,7 @@ function applyIncrementIfNeeded(movingColor) {
 }
 
 async function handleGameEndIfNeeded(movingPieceColor) {
-    if (gameState.checkmate || gameState.stalemate) {
+    if (gameState.checkmate || gameState.stalemate || gameState.draw) {
         gameActive = false;
         stopClock();
         updateStatus();
