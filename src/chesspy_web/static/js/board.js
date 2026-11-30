@@ -207,6 +207,10 @@ let isAnalysisRightDrawing = false;
 let analysisArrowStart = null;
 let analysisArrowHover = null;
 
+let isAnalysisReplaying = false;
+let analysisReplayRunId = 0;
+let analysisAnimation = null; // { from, to, piece, image }
+
 let busy = false;
 let gameActive = false;
 
@@ -1579,6 +1583,145 @@ function renderAnalysisMoves() {
     });
 }
 
+function getAnalysisSquareCenter(squareName) {
+    if (!analysisBoardElement || !squareName) {
+        return { x: 0, y: 0 };
+    }
+
+    const rect = analysisBoardElement.getBoundingClientRect();
+    const squareSize = rect.width / 8;
+
+    const boardCol = "abcdefgh".indexOf(squareName[0]);
+    const boardRow = 8 - Number(squareName[1]);
+
+    const visualCol = analysisFlipped ? 7 - boardCol : boardCol;
+    const visualRow = analysisFlipped ? 7 - boardRow : boardRow;
+
+    return {
+        x: visualCol * squareSize + squareSize / 2,
+        y: visualRow * squareSize + squareSize / 2
+    };
+}
+
+function createAnalysisFloatingPiece(piece) {
+    const rect = analysisBoardElement.getBoundingClientRect();
+    const squareSize = rect.width / 8;
+
+    const image = document.createElement("img");
+    image.src = getPieceImage(piece);
+    image.alt = pieceNames[piece.type] || "Peça";
+    image.className = "floating-piece";
+    image.draggable = false;
+    image.style.width = `${squareSize * 0.9}px`;
+    image.style.height = `${squareSize * 0.9}px`;
+
+    return image;
+}
+
+function runAnalysisStepAnimation(durationMs = 150) {
+    return new Promise(resolve => {
+        const currentAnim = analysisAnimation;
+        if (!currentAnim || !currentAnim.image) {
+            resolve();
+            return;
+        }
+
+        const startTime = performance.now();
+        const start = getAnalysisSquareCenter(currentAnim.from);
+        const end = getAnalysisSquareCenter(currentAnim.to);
+
+        function frame(now) {
+            if (!isAnalysisReplaying || analysisAnimation !== currentAnim) {
+                resolve();
+                return;
+            }
+
+            const progress = Math.min((now - startTime) / durationMs, 1);
+            const smooth = progress * progress * (3 - 2 * progress);
+
+            currentAnim.image.style.left = `${start.x + (end.x - start.x) * smooth}px`;
+            currentAnim.image.style.top = `${start.y + (end.y - start.y) * smooth}px`;
+
+            if (progress < 1) {
+                requestAnimationFrame(frame);
+            } else {
+                analysisAnimation = null;
+                resolve();
+            }
+        }
+
+        requestAnimationFrame(frame);
+    });
+}
+
+function stopAnalysisReplay() {
+    analysisReplayRunId += 1;
+    isAnalysisReplaying = false;
+    analysisAnimation = null;
+}
+
+async function startAnalysisReplay(game) {
+    stopAnalysisReplay();
+
+    const maxPly = Array.isArray(game?.timeline) ? game.timeline.length - 1 : 0;
+    if (maxPly <= 0) {
+        return;
+    }
+
+    const runId = ++analysisReplayRunId;
+    isAnalysisReplaying = true;
+    analysisPly = 0;
+    renderAnalysisView();
+
+    while (isAnalysisReplaying && analysisReplayRunId === runId && analysisGame?.id === game.id) {
+        for (let nextPly = 1; nextPly <= maxPly; nextPly++) {
+            if (!isAnalysisReplaying || analysisReplayRunId !== runId || analysisGame?.id !== game.id) {
+                return;
+            }
+
+            const prevState = getAnalysisStateAtPly(nextPly - 1);
+            const nextState = getAnalysisStateAtPly(nextPly);
+            const move = nextState?.last_move;
+            const movingPiece = move?.from ? prevState?.pieces?.[move.from] : null;
+
+            analysisPly = nextPly;
+
+            if (movingPiece && move?.from && move?.to) {
+                analysisAnimation = {
+                    from: move.from,
+                    to: move.to,
+                    piece: movingPiece,
+                    image: null
+                };
+                renderAnalysisView();
+                await runAnalysisStepAnimation(145);
+                if (!isAnalysisReplaying || analysisReplayRunId !== runId) {
+                    return;
+                }
+                renderAnalysisView();
+            } else {
+                analysisAnimation = null;
+                renderAnalysisView();
+            }
+
+            await new Promise(resolve => setTimeout(resolve, 95));
+        }
+
+        if (!isAnalysisReplaying || analysisReplayRunId !== runId) {
+            return;
+        }
+
+        await new Promise(resolve => setTimeout(resolve, 350));
+        if (!isAnalysisReplaying || analysisReplayRunId !== runId) {
+            return;
+        }
+        analysisPly = 0;
+        analysisAnimation = null;
+        renderAnalysisView();
+        await new Promise(resolve => setTimeout(resolve, 180));
+    }
+}
+
 function renderAnalysisView() {
     if (!analysisBoardElement) {
         return;
@@ -1643,6 +1786,8 @@ function renderAnalysisView() {
     if (analysisMoveFeedback) {
         if (!analysisGame) {
             analysisMoveFeedback.textContent = "";
+        } else if (isAnalysisReplaying) {
+            analysisMoveFeedback.textContent = "Analisando a partida com Stockfish...";
         } else if (plyInfo?.commentary) {
             analysisMoveFeedback.textContent = plyInfo.commentary;
         } else if (prevPlyInfo?.bestMove) {
@@ -1653,10 +1798,10 @@ function renderAnalysisView() {
         }
     }
 
-    if (analysisBtnStart) analysisBtnStart.disabled = !analysisGame || analysisPly <= 0;
-    if (analysisBtnPrev) analysisBtnPrev.disabled = !analysisGame || analysisPly <= 0;
-    if (analysisBtnNext) analysisBtnNext.disabled = !analysisGame || analysisPly >= maxPly;
-    if (analysisBtnEnd) analysisBtnEnd.disabled = !analysisGame || analysisPly >= maxPly;
+    if (analysisBtnStart) analysisBtnStart.disabled = !analysisGame || isAnalysisReplaying || analysisPly <= 0;
+    if (analysisBtnPrev) analysisBtnPrev.disabled = !analysisGame || isAnalysisReplaying || analysisPly <= 0;
+    if (analysisBtnNext) analysisBtnNext.disabled = !analysisGame || isAnalysisReplaying || analysisPly >= maxPly;
+    if (analysisBtnEnd) analysisBtnEnd.disabled = !analysisGame || isAnalysisReplaying || analysisPly >= maxPly;
 
     analysisBoardElement.innerHTML = "";
     if (!state) {
@@ -1691,8 +1836,9 @@ function renderAnalysisView() {
 
             square.style.backgroundColor = `rgb(${color.join(", ")})`;
 
+            const isAnimatingTarget = analysisAnimation && analysisAnimation.to === squareName;
             const piece = state.pieces?.[squareName];
-            if (piece) {
+            if (piece && !isAnimatingTarget) {
                 const img = document.createElement("img");
                 img.src = getPieceImage(piece);
                 img.alt = pieceNames[piece.type] || "Peça";
@@ -1705,6 +1851,17 @@ function renderAnalysisView() {
         }
     }
 
+    if (analysisAnimation) {
+        const floatingImg = createAnalysisFloatingPiece(analysisAnimation.piece);
+        analysisAnimation.image = floatingImg;
+
+        const startCenter = getAnalysisSquareCenter(analysisAnimation.from);
+        floatingImg.style.left = `${startCenter.x}px`;
+        floatingImg.style.top = `${startCenter.y}px`;
+
+        analysisBoardElement.appendChild(floatingImg);
+    }
+
     renderAnalysisMoves();
     renderAnalysisArrowsAndBadges(plyInfo, prevPlyInfo);
 }
@@ -1713,6 +1870,7 @@ function setAnalysisPly(targetPly) {
     if (!analysisGame) {
         return;
     }
+    stopAnalysisReplay();
     const maxPly = getAnalysisMaxPly();
     analysisPly = Math.max(0, Math.min(targetPly, maxPly));
     renderAnalysisView();
@@ -1723,11 +1881,10 @@ async function openGameInAnalysis(game) {
         return;
     }
 
+    stopAnalysisReplay();
     analysisGame = game;
     analysisReport = null;
-    analysisPly = Array.isArray(game.timeline) && game.timeline.length > 0
-        ? game.timeline.length - 1
-        : 0;
+    analysisPly = 0;
     analysisCustomArrows.length = 0;
     isAnalysisRightDrawing = false;
     analysisArrowStart = null;
@@ -1740,9 +1897,7 @@ async function openGameInAnalysis(game) {
         return;
     }
 
-    if (analysisMoveFeedback) {
-        analysisMoveFeedback.textContent = "Analisando a partida com Stockfish...";
-    }
+    startAnalysisReplay(game);
 
     try {
         const response = await fetch("/api/games/analyze", {
@@ -1763,7 +1918,9 @@ async function openGameInAnalysis(game) {
             Array.isArray(stockfishReport.perPly) &&
             stockfishReport.perPly.length === (game.timeline?.length || stockfishReport.perPly.length)
         ) {
+            stopAnalysisReplay();
             analysisReport = stockfishReport;
+            analysisPly = getAnalysisMaxPly();
             renderAnalysisView();
             showToast("Revisão de partida concluída.");
         } else {
@@ -1771,11 +1928,15 @@ async function openGameInAnalysis(game) {
         }
     } catch (error) {
         console.error("Falha na análise com Stockfish:", error);
-        if (analysisGame?.id === game.id && analysisMoveFeedback) {
-            analysisMoveFeedback.textContent =
-                "Não foi possível concluir a análise. As métricas foram ocultadas para não exibir números imprecisos.";
+        if (analysisGame?.id === game.id) {
+            stopAnalysisReplay();
+            analysisPly = getAnalysisMaxPly();
+            renderAnalysisView();
+            if (analysisMoveFeedback) {
+                analysisMoveFeedback.textContent =
+                    "Não foi possível concluir a análise. As métricas foram ocultadas para não exibir números imprecisos.";
+            }
         }
-        renderAnalysisView();
         showToast("Não foi possível analisar a partida.");
     }
 }
@@ -3187,6 +3348,8 @@ function switchFeatureTab(feature) {
     if (!viewMap[feature]) {
         feature = "settings";
     }
+
+    if (feature !== "analysis") stopAnalysisReplay();
 
     if (feature === "play" && !isMatchConfigured) {
         showToast("Configure a partida antes de jogar.");
